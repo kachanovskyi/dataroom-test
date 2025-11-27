@@ -1,4 +1,4 @@
-import { useState } from "react";
+import React, { useState } from "react";
 import type { DataroomItem } from "../../types";
 
 interface FolderRowProps {
@@ -16,18 +16,18 @@ export default function FolderRow({
 }: FolderRowProps) {
   const [menuOpen, setMenuOpen] = useState(false);
 
-  const toggleMenu = (e: MouseEvent) => {
+  const toggleMenu = (e: React.MouseEvent<HTMLButtonElement>) => {
     e.stopPropagation();
     setMenuOpen((prev) => !prev);
   };
 
-  const handleRename = (e: MouseEvent) => {
+  const handleRename = (e: React.MouseEvent<HTMLButtonElement>) => {
     e.stopPropagation();
     setMenuOpen(false);
     onRename();
   };
 
-  const handleDelete = (e: MouseEvent) => {
+  const handleDelete = (e: React.MouseEvent<HTMLButtonElement>) => {
     e.stopPropagation();
     setMenuOpen(false);
     onDeleteRequest();

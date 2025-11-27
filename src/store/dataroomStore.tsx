@@ -21,6 +21,7 @@ interface DataroomProviderProps {
 }
 
 type CreateDataroomPayload = {
+  id: string;
   name?: string;
   ownerId: string;
 };
@@ -180,7 +181,6 @@ function reducer(state: DataroomState, action: Action): DataroomState {
         name,
         size,
         mimeType,
-        // contentUrl,
         userId,
         thumbnail
       } = action.payload;
@@ -195,7 +195,6 @@ function reducer(state: DataroomState, action: Action): DataroomState {
         type: "file",
         size,
         mimeType,
-        // contentUrl,
         createdAt: now,
         updatedAt: now,
         userId,
@@ -284,7 +283,7 @@ const DataroomContext = createContext<{
   dispatch: React.Dispatch<Action>;
 } | null>(null);
 
-export function DataroomProvider({ userId, children }: DataroomProviderProps) {
+export function DataroomProvider({ children }: DataroomProviderProps) {
   const [state, dispatch] = useReducer(reducer, initialState);
   const [loadedOnce, setLoadedOnce] = useState(false);
 

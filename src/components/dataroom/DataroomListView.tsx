@@ -2,6 +2,7 @@ import { useState } from "react";
 import { useDataroomStore } from "../../store/dataroomStore";
 import RenameModal from "./RenameModal";
 import { makeUniqueName } from "../../utils";
+import { useAuth } from "../../store/authContext";
 
 type RenameTarget = {
   id: string;
@@ -10,6 +11,7 @@ type RenameTarget = {
 
 export function DataroomListView() {
   const { state, dispatch } = useDataroomStore();
+  const { user } = useAuth();
   const rooms = Object.values(state.datarooms);
 
   const [createOpen, setCreateOpen] = useState(false);
@@ -96,7 +98,11 @@ export function DataroomListView() {
 
           dispatch({
             type: "CREATE_DATAROOM",
-            payload: { name: trimmed },
+            payload: {
+              id: crypto.randomUUID(),
+              name: trimmed,
+              ownerId: user?.id || "",
+            },
           });
 
           setCreateOpen(false);

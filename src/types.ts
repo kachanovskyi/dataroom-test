@@ -20,7 +20,6 @@ export interface FileItem extends BaseItem {
   mimeType: string;
   size: number;
   thumbnail?: boolean;
-  // contentUrl?: string;
 }
 
 export type DataroomItem = FolderItem | FileItem;
