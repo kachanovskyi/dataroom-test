@@ -1,0 +1,102 @@
+@config "./tailwind.config.js";
+@import "tailwindcss";
+
+/* ---------- THEME / TOKENS ---------- */
+@theme {
+  --font-sans: system-ui, -apple-system, BlinkMacSystemFont, "SF Pro Text",
+    "Inter", sans-serif;
+
+  --color-dr-background: #f4f2f1;
+  --color-dr-card: #ffffff;
+  --color-dr-text: #111827;
+  --color-dr-muted: #6b7280;
+  --color-dr-border: #e5e4e2;
+
+  /* primary */
+  --color-dr-primary: #111111;
+  --color-dr-primary-hover: #050505;
+
+  /* secondary */
+  --color-dr-secondary-bg: #f4f2f1;
+  --color-dr-secondary-hover: #e9e6e2;
+  --color-dr-secondary-text: #111111;
+  --color-dr-secondary-border: #e5e4e2;
+
+  /* radii */
+  --radius-dr-card: 32px;
+  --radius-dr-element: 24px;
+  --radius-dr-pill: 999px;
+
+  /* shadow for shadow-dr-primary */
+  --shadow-dr-primary: 0 10px 30px rgba(15, 23, 42, 0.08);
+}
+
+/* ---------- BASE ---------- */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  background-color: var(--color-dr-background);
+  color: var(--color-dr-text);
+  -webkit-font-smoothing: antialiased;
+}
+
+button {
+  cursor: pointer;
+}
+
+button:focus,
+button:focus-visible {
+  outline: 0;
+}
+
+button:focus-visible {
+  box-shadow: 0 0 0 2px rgba(15, 23, 42, 0.15);
+}
+
+@utility dr-btn-base {
+  @apply inline-flex items-center justify-center
+         px-6 py-3
+         rounded-2xl
+         text-[16px] font-medium
+         transition-all duration-150
+         focus:outline-none focus:ring-2 focus:ring-black/10;
+}
+
+/* PRIMARY BUTTON */
+@utility dr-btn-primary {
+  @apply dr-btn-base
+         bg-dr-primary text-white
+         shadow-dr-primary
+         hover:bg-dr-primary-hover;
+}
+
+/* SECONDARY BUTTON */
+@utility dr-btn-secondary {
+  @apply dr-btn-base
+         bg-dr-secondary-bg
+         text-dr-text
+         border border-dr-border
+         hover:bg-dr-secondary-hover;
+}
+
+/* GHOST BUTTON */
+@utility dr-btn-ghost {
+  @apply dr-btn-base
+         bg-transparent
+         text-dr-muted
+         border border-dr-border
+         hover:bg-dr-secondary-bg;
+}
